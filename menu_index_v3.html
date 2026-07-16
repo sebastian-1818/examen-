@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tarpo.site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0e14;
+    --surface:#11151d;
+    --border:#232838;
+    --text:#e8eaf0;
+    --text-dim:#6b7282;
+    --agricola:#8fbf6f;
+    --gauss:#5fa8e0;
+    --milne:#d9895f;
+    --hub:#e3a23d;
+    --port-w:220px;
+    --gap:24px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 50% 0%, rgba(227,162,61,0.06), transparent 60%),
+      radial-gradient(ellipse 600px 400px at 10% 100%, rgba(143,191,111,0.05), transparent 60%),
+      radial-gradient(ellipse 600px 400px at 50% 100%, rgba(95,168,224,0.05), transparent 60%),
+      radial-gradient(ellipse 600px 400px at 90% 100%, rgba(217,137,95,0.05), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:'IBM Plex Mono',monospace;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:42px 42px;
+    pointer-events:none;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 30%, black 40%, transparent 90%);
+  }
+
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 32px;
+    border-bottom:1px solid var(--border);
+    z-index:1;
+  }
+  .wordmark{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:0.02em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .wordmark .dot{color:var(--hub);}
+  .sys-status{
+    font-size:11px;
+    color:var(--text-dim);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    letter-spacing:0.03em;
+  }
+  .pulse{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--hub);
+    box-shadow:0 0 6px var(--hub);
+    animation:blink 2.4s ease-in-out infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0.25}}
+
+  main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:50px 24px 60px;
+    z-index:1;
+  }
+
+  .hub{
+    width:92px;height:92px;
+    border:1px solid var(--border);
+    border-radius:50%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:var(--surface);
+    flex-shrink:0;
+    position:relative;
+  }
+  .hub::before{
+    content:"";
+    position:absolute; inset:-1px;
+    border-radius:50%;
+    border:1px solid var(--hub);
+    opacity:0.35;
+    animation:ring 3s ease-in-out infinite;
+  }
+  @keyframes ring{
+    0%,100%{transform:scale(1);opacity:0.35}
+    50%{transform:scale(1.14);opacity:0}
+  }
+  .hub b{font-family:'Space Grotesk',sans-serif;font-size:12.5px;letter-spacing:0.03em;}
+  .hub span{font-size:9px;color:var(--text-dim);margin-top:3px;}
+
+  .stem{width:2px;height:32px;background:var(--border);}
+
+  .ports-wrap{display:flex;flex-direction:column;align-items:center;}
+
+  .rail{
+    width:calc(3 * var(--port-w) + 2 * var(--gap));
+    height:2px;
+    background:var(--border);
+  }
+
+  .ports-row{
+    display:flex;
+    gap:var(--gap);
+    margin-top:0;
+  }
+
+  .col{display:flex;flex-direction:column;align-items:center;}
+  .tap{width:2px;height:26px;background:var(--border);}
+  .col.a .tap{background:linear-gradient(180deg, var(--border), var(--agricola));}
+  .col.b .tap{background:linear-gradient(180deg, var(--border), var(--gauss));}
+  .col.c .tap{background:linear-gradient(180deg, var(--border), var(--milne));}
+
+  .port{
+    width:var(--port-w);
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:20px;
+    text-decoration:none;
+    color:var(--text);
+    display:block;
+    transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  .port:hover{transform:translateY(-3px);}
+  .port-a:hover{border-color:var(--agricola);box-shadow:0 8px 24px -8px rgba(143,191,111,0.35);}
+  .port-b:hover{border-color:var(--gauss);box-shadow:0 8px 24px -8px rgba(95,168,224,0.35);}
+  .port-c:hover{border-color:var(--milne);box-shadow:0 8px 24px -8px rgba(217,137,95,0.35);}
+
+  .eyebrow{
+    font-size:10px;
+    letter-spacing:0.08em;
+    color:var(--text-dim);
+    display:flex;
+    justify-content:space-between;
+    padding-bottom:10px;
+    margin-bottom:14px;
+    border-bottom:1px dashed var(--border);
+  }
+  .port-a .eyebrow span:last-child{color:var(--agricola);}
+  .port-b .eyebrow span:last-child{color:var(--gauss);}
+  .port-c .eyebrow span:last-child{color:var(--milne);}
+
+  .port-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:18px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin-bottom:6px;
+  }
+  .glyph{font-size:16px;}
+  .port-desc{
+    font-size:11px;
+    color:var(--text-dim);
+    line-height:1.5;
+    margin-bottom:16px;
+    min-height:33px;
+  }
+  .port-foot{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:10.5px;
+    color:var(--text-dim);
+  }
+  .status-live{display:flex;align-items:center;gap:5px;}
+  .status-live .pulse{width:5px;height:5px;}
+  .port-a .status-live .pulse{background:var(--agricola);box-shadow:0 0 6px var(--agricola);}
+  .port-b .status-live .pulse{background:var(--gauss);box-shadow:0 0 6px var(--gauss);}
+  .port-c .status-live .pulse{background:var(--milne);box-shadow:0 0 6px var(--milne);}
+
+  footer{
+    padding:16px 32px;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color:var(--text-dim);
+    z-index:1;
+  }
+  .cursor{
+    display:inline-block;
+    width:7px;height:12px;
+    background:var(--hub);
+    margin-left:6px;
+    vertical-align:middle;
+    animation:blink 1.1s step-end infinite;
+  }
+
+  @media (max-width:760px){
+    .rail{display:none;}
+    .ports-row{flex-direction:column;gap:28px;}
+    .col{align-items:center;}
+    main{padding-top:40px;}
+    header{padding:18px 20px;}
+    footer{padding:14px 20px;flex-direction:column;gap:6px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .pulse,.hub::before,.cursor{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wordmark"><span class="dot">◆</span>tarpo.site</div>
+  <div class="sys-status"><span class="pulse"></span>3/3 NODOS EN LÍNEA</div>
+</header>
+
+<main>
+  <div class="hub"><b>TARPO</b><span>host</span></div>
+  <div class="stem"></div>
+
+  <div class="ports-wrap">
+    <div class="rail"></div>
+    <div class="ports-row">
+
+      <div class="col a">
+        <div class="tap"></div>
+        <a class="port port-a" href="https://agricola.tarpo.site">
+          <div class="eyebrow"><span>PORT.A</span><span>AGRO</span></div>
+          <div class="port-title"><span class="glyph">🌿</span>Agrícola</div>
+          <div class="port-desc">Gestión, clasificación y trazabilidad de café especial panameño.</div>
+          <div class="port-foot">
+            <span>agricola.tarpo.site</span>
+            <span class="status-live"><span class="pulse"></span>online</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col b">
+        <div class="tap"></div>
+        <a class="port port-b" href="https://gauss.tarpo.site">
+          <div class="eyebrow"><span>PORT.B</span><span>NUM</span></div>
+          <div class="port-title"><span class="glyph">➗</span>Gauss-Jordan</div>
+          <div class="port-desc">Resolución de sistemas lineales Ax=b con pivoteo parcial.</div>
+          <div class="port-foot">
+            <span>gauss.tarpo.site</span>
+            <span class="status-live"><span class="pulse"></span>online</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="col c">
+        <div class="tap"></div>
+        <a class="port port-c" href="https://milne.tarpo.site">
+          <div class="eyebrow"><span>PORT.C</span><span>EDO</span></div>
+          <div class="port-title"><span class="glyph">∫</span>Milne P-C</div>
+          <div class="port-desc">Predictor-corrector para ecuaciones diferenciales ordinarias.</div>
+          <div class="port-foot">
+            <span>milne.tarpo.site</span>
+            <span class="status-live"><span class="pulse"></span>online</span>
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div>root@tarpo:~$ open --all<span class="cursor"></span></div>
+  <div>Universidad de Panamá · Ing. Informática</div>
+</footer>
+
+</body>
+</html>

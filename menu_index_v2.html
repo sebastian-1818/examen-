@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tarpo.site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0e14;
+    --surface:#11151d;
+    --border:#232838;
+    --text:#e8eaf0;
+    --text-dim:#6b7282;
+    --agricola:#8fbf6f;
+    --gauss:#5fa8e0;
+    --hub:#e3a23d;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:
+      radial-gradient(ellipse 900px 500px at 50% 0%, rgba(227,162,61,0.06), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 15% 100%, rgba(143,191,111,0.05), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 85% 100%, rgba(95,168,224,0.05), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--text);
+    font-family:'IBM Plex Mono',monospace;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    position:relative;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:42px 42px;
+    pointer-events:none;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 40%, black 40%, transparent 90%);
+  }
+
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 32px;
+    border-bottom:1px solid var(--border);
+    z-index:1;
+  }
+  .wordmark{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    font-size:16px;
+    letter-spacing:0.02em;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .wordmark .dot{color:var(--hub);}
+  .sys-status{
+    font-size:11px;
+    color:var(--text-dim);
+    display:flex;
+    align-items:center;
+    gap:8px;
+    letter-spacing:0.03em;
+  }
+  .pulse{
+    width:6px;height:6px;border-radius:50%;
+    background:var(--hub);
+    box-shadow:0 0 6px var(--hub);
+    animation:blink 2.4s ease-in-out infinite;
+  }
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:0.25}}
+
+  main{
+    flex:1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:60px 24px;
+    z-index:1;
+  }
+  .constellation{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .wire{
+    width:64px;height:2px;
+    background:linear-gradient(90deg, var(--w-color-a,var(--border)), var(--w-color-b,var(--border)));
+    position:relative;
+    flex-shrink:0;
+  }
+  .wire.to-a{--w-color-a:var(--agricola);--w-color-b:var(--border);}
+  .wire.to-b{--w-color-a:var(--border);--w-color-b:var(--gauss);}
+  .wire::after{
+    content:"";
+    position:absolute; top:50%; left:0;
+    width:5px;height:5px;border-radius:50%;
+    background:var(--text);
+    transform:translate(-50%,-50%);
+    animation:travel 3.2s linear infinite;
+    opacity:0;
+  }
+  .wire.to-a::after{background:var(--agricola);animation-delay:0.1s;}
+  .wire.to-b::after{background:var(--gauss);animation-delay:1.6s;}
+  @keyframes travel{
+    0%{left:0;opacity:0}
+    8%{opacity:1}
+    92%{opacity:1}
+    100%{left:100%;opacity:0}
+  }
+
+  .hub{
+    width:96px;height:96px;
+    border:1px solid var(--border);
+    border-radius:50%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    background:var(--surface);
+    flex-shrink:0;
+    position:relative;
+  }
+  .hub::before{
+    content:"";
+    position:absolute; inset:-1px;
+    border-radius:50%;
+    border:1px solid var(--hub);
+    opacity:0.35;
+    animation:ring 3s ease-in-out infinite;
+  }
+  @keyframes ring{
+    0%,100%{transform:scale(1);opacity:0.35}
+    50%{transform:scale(1.14);opacity:0}
+  }
+  .hub b{font-family:'Space Grotesk',sans-serif;font-size:13px;letter-spacing:0.03em;}
+  .hub span{font-size:9px;color:var(--text-dim);margin-top:3px;}
+
+  .port{
+    width:230px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    padding:20px;
+    text-decoration:none;
+    color:var(--text);
+    display:block;
+    transition:border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    flex-shrink:0;
+  }
+  .port:hover{transform:translateY(-3px);}
+  .port-a:hover{border-color:var(--agricola);box-shadow:0 8px 24px -8px rgba(143,191,111,0.35);}
+  .port-b:hover{border-color:var(--gauss);box-shadow:0 8px 24px -8px rgba(95,168,224,0.35);}
+
+  .eyebrow{
+    font-size:10px;
+    letter-spacing:0.08em;
+    color:var(--text-dim);
+    display:flex;
+    justify-content:space-between;
+    padding-bottom:10px;
+    margin-bottom:14px;
+    border-bottom:1px dashed var(--border);
+  }
+  .port-a .eyebrow span:last-child{color:var(--agricola);}
+  .port-b .eyebrow span:last-child{color:var(--gauss);}
+
+  .port-title{
+    font-family:'Space Grotesk',sans-serif;
+    font-size:19px;
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    margin-bottom:6px;
+  }
+  .glyph{font-size:17px;}
+  .port-desc{
+    font-size:11.5px;
+    color:var(--text-dim);
+    line-height:1.5;
+    margin-bottom:16px;
+  }
+  .port-foot{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:10.5px;
+    color:var(--text-dim);
+  }
+  .status-live{display:flex;align-items:center;gap:5px;}
+  .status-live .pulse{width:5px;height:5px;}
+  .port-a .status-live .pulse{background:var(--agricola);box-shadow:0 0 6px var(--agricola);}
+  .port-b .status-live .pulse{background:var(--gauss);box-shadow:0 0 6px var(--gauss);}
+
+  footer{
+    padding:16px 32px;
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    font-size:11px;
+    color:var(--text-dim);
+    z-index:1;
+  }
+  .cursor{
+    display:inline-block;
+    width:7px;height:12px;
+    background:var(--hub);
+    margin-left:6px;
+    vertical-align:middle;
+    animation:blink 1.1s step-end infinite;
+  }
+
+  @media (max-width:720px){
+    .constellation{flex-direction:column;}
+    .wire{width:2px;height:44px;background:linear-gradient(180deg, var(--w-color-a,var(--border)), var(--w-color-b,var(--border)));}
+    .wire::after{animation:travelV 3.2s linear infinite;left:50%;top:0;}
+    .wire.to-a::after{animation-delay:0.1s;}
+    .wire.to-b::after{animation-delay:1.6s;}
+    @keyframes travelV{
+      0%{top:0;opacity:0}
+      8%{opacity:1}
+      92%{opacity:1}
+      100%{top:100%;opacity:0}
+    }
+    .port{width:min(320px,80vw);}
+    header{padding:18px 20px;}
+    footer{padding:14px 20px;flex-direction:column;gap:6px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .pulse,.hub::before,.wire::after,.cursor{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wordmark"><span class="dot">◆</span>tarpo.site</div>
+  <div class="sys-status"><span class="pulse"></span>2/2 NODOS EN LÍNEA</div>
+</header>
+
+<main>
+  <div class="constellation">
+    <a class="port port-a" href="https://agricola.tarpo.site">
+      <div class="eyebrow"><span>PORT.A</span><span>AGRO</span></div>
+      <div class="port-title"><span class="glyph">🌿</span>Agrícola</div>
+      <div class="port-desc">Gestión, clasificación y trazabilidad de café especial panameño.</div>
+      <div class="port-foot">
+        <span>agricola.tarpo.site</span>
+        <span class="status-live"><span class="pulse"></span>online</span>
+      </div>
+    </a>
+
+    <div class="wire to-a"></div>
+    <div class="hub"><b>TARPO</b><span>host</span></div>
+    <div class="wire to-b"></div>
+
+    <a class="port port-b" href="https://gauss.tarpo.site">
+      <div class="eyebrow"><span>PORT.B</span><span>NUM</span></div>
+      <div class="port-title"><span class="glyph">➗</span>Gauss-Jordan</div>
+      <div class="port-desc">Resolución de sistemas lineales Ax=b con pivoteo parcial.</div>
+      <div class="port-foot">
+        <span>gauss.tarpo.site</span>
+        <span class="status-live"><span class="pulse"></span>online</span>
+      </div>
+    </a>
+  </div>
+</main>
+
+<footer>
+  <div>root@tarpo:~$ open --all<span class="cursor"></span></div>
+  <div>Universidad de Panamá · Ing. Informática</div>
+</footer>
+
+</body>
+</html>
